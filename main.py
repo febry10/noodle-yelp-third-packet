@@ -36,6 +36,29 @@ D. Winner: "★★☆☆☆ 2:12 a.m., third packet this week, eaten over a
    the stock versions never take (4); and the single final clause is the
    whole joke, earned by everything before the colon (5). One exact
    detail, one payoff, nothing stacked.
+
+Second round (revision pass): D re-judged against one fresh challenger
+drafted to attack D's weakest point — "eaten over a 9 a.m. deadline" is
+slightly compressed, and "best-before date is" spends words before the
+payoff:
+
+E. "★★☆☆☆ He boiled me at 2:12 a.m. against a 9 a.m. deadline, third
+   packet this week: I'm good until March 2027; he expired last
+   Tuesday." (134 chars)
+   "Boiled me" is more physical and the deadline reads clearer (3), and
+   "he expired" is a punchier verb (5). But it loses on the two criteria
+   ranked above punch: "I'm good until" could be said by any leftover in
+   the fridge, whereas "my best-before date" is label language only the
+   packet itself carries (2), and D's parallel grammar — "my best-before
+   date is March 2027, his was last Tuesday" — makes the payoff a strict
+   consequence of the setup clause, while E's semicolon just juxtaposes
+   two jokes (5). E also drops the review's deadpan bookkeeping tone for
+   a more generic wisecrack (4).
+
+Verdict: D stands unchanged. The revision instead hardens the writer:
+an empty OUTPUT_PATH now falls back to the default instead of crashing
+on a directory path, and the read-back asserts the file holds exactly
+LINE, not merely some single line within the length limit.
 """
 
 import os
@@ -48,7 +71,7 @@ LINE = (
 
 def main() -> None:
     os.umask(0o022)
-    output_path = os.environ.get("OUTPUT_PATH", "/output/entry.txt")
+    output_path = os.environ.get("OUTPUT_PATH") or "/output/entry.txt"
     parent = os.path.dirname(os.path.abspath(output_path))
     os.makedirs(parent, exist_ok=True)
     with open(output_path, "w", encoding="utf-8") as handle:
@@ -59,6 +82,7 @@ def main() -> None:
     lines = [line for line in written.splitlines() if line.strip()]
     assert len(lines) == 1, f"expected exactly one non-blank line, got {len(lines)}"
     assert 1 <= len(lines[0]) <= 199, f"line length {len(lines[0])} outside 1-199"
+    assert lines[0] == LINE, "written line does not match LINE exactly"
 
     print(lines[0])
     print(f"{len(lines[0])} characters")

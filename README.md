@@ -17,9 +17,15 @@ not set. It creates parent directories as needed, then reads the file back
 and asserts it holds exactly one non-blank line of 1–199 characters before
 printing the line and its character count.
 
+The winning line's angle is expiry-date bookkeeping: the packet, eaten at
+2:12 a.m. as the third packet that week ahead of a 9 a.m. deadline, calmly
+notes that its own best-before date is March 2027 while his was last
+Tuesday — a two-star verdict delivered in the packet's own label language.
+
 The module docstring in `main.py` records the mock-judge comparison of four
-candidate lines against the bounty's five judging criteria and why the
-winning line won.
+candidate lines against the bounty's five judging criteria, why the winning
+line won, and a second revision round in which a fresh challenger line was
+drafted and judged against the winner before the winner was kept.
 
 ## Run
 
